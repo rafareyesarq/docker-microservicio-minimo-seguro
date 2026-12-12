@@ -2,6 +2,14 @@
 
 > Separar el entorno de compilación del de ejecución para obtener una imagen final mínima.
 
+## El problema de negocio
+
+Una empresa opera decenas de microservicios. Cada imagen pesa cientos de MB y los escáneres de seguridad reportan vulnerabilidades en paquetes que los servicios ni siquiera usan. Cuando sube la demanda, los nodos nuevos tardan minutos en descargar las imágenes antes de poder atender tráfico.
+
+**Lo que está en juego:** tiempo de reacción ante picos de demanda, horas del equipo dedicadas a parchear vulnerabilidades que no aplican y costo de almacenamiento y transferencia.
+
+**La decisión de arquitectura:** **entregar a producción solo el binario**, sin sistema operativo ni herramientas. Imágenes de pocos MB que arrancan rápido y casi no tienen nada que atacar.
+
 ## ¿Qué hace?
 
 Un servidor HTTP en Go que responde *"Hola desde una imagen mínima"* en el puerto 8080. Se compila en una imagen con todo el toolchain de Go y se ejecuta en `scratch`, **una imagen completamente vacía**: sin shell, sin sistema operativo, solo el binario.
