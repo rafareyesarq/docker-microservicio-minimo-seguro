@@ -1,4 +1,4 @@
-# go-multietapa-scratch
+# microservicio-minimo-seguro
 
 > Separar el entorno de compilación del de ejecución para obtener una imagen final mínima.
 
@@ -7,7 +7,7 @@
 Un servidor HTTP en Go que responde *"Hola desde una imagen mínima"* en el puerto 8080. Se compila en una imagen con todo el toolchain de Go y se ejecuta en `scratch`, **una imagen completamente vacía**: sin shell, sin sistema operativo, solo el binario.
 
 ```
-go-multietapa-scratch/
+microservicio-minimo-seguro/
 ├── Dockerfile
 ├── go.mod
 └── main.go
